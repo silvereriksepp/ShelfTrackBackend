@@ -1,0 +1,42 @@
+@model ItemInSpaceCreateEditViewModel
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Edit</title>
+</head>
+<body>
+
+<h4>ItemInSpace</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="ItemInSpace.Id" />
+            <div class="form-group">
+                <label asp-for="ItemInSpace.SpaceId" class="control-label"></label>
+                <select asp-for="ItemInSpace.SpaceId" class="form-control" asp-items="Model.SpaceSelectList"></select>
+                <span asp-validation-for="ItemInSpace.SpaceId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ItemInSpace.ItemId" class="control-label"></label>
+                <select asp-for="ItemInSpace.ItemId" class="form-control" asp-items="Model.ItemSelectList"></select>
+                <span asp-validation-for="ItemInSpace.ItemId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+</body>
+</html>

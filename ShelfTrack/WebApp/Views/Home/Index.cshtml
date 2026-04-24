@@ -1,0 +1,25 @@
+﻿@using App.Domain.Identity
+@using Microsoft.AspNetCore.Identity
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="Spaces" asp-action="Index">Spaces</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="Items" asp-action="Index">Items</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="ItemInCategories" asp-action="Index">ItemInCategories</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="ItemInSpaces" asp-action="Index">ItemInSpaces</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="LentOuts" asp-action="Index">LentOuts</a></div>
+            <div><a class="nav-link text-dark" asp-area="" asp-controller="WishLists" asp-action="Index">WishLists</a></div>
+        </div>
+    }
+    else
+    {
+        <h1>Please Log-In or Register to view content!</h1>
+    }
+</div>

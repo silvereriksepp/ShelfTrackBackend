@@ -1,0 +1,37 @@
+@using Base.Helpers
+@model App.BLL.DTO.ItemBLL
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Base.Resources.Common.Commons.Details</title>
+</head>
+<body>
+
+<div>
+    <h4>@App.Resources.Domain.Item.Items</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">@Base.Resources.Common.Commons.Edit</a> |
+    <a asp-action="Index">@Base.Resources.Common.Commons.BackToList</a>
+</div>
+</body>
+</html>
